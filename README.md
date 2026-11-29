@@ -49,12 +49,17 @@ python -m venv .venv
 pip install -r requirements.txt
 python src/descargar_datos.py
 ```
-Después abre `notebooks/segmentacion_televisores.ipynb` y ejecuta todas las celdas.
+Después abre [el notebook](notebooks/segmentacion_televisores.ipynb) y ejecuta todas las celdas en orden. Los CSV descargados y procesados se excluyen de Git; el notebook descarga el catálogo público vigente, así que los resultados pueden cambiar con futuras actualizaciones de ENERGY STAR.
 
 ## Resultados
-*(Completar después de correr el notebook: número de segmentos, nombre y descripción de cada uno, gráfico principal.)*
 
-![Clusters](reports/figuras/clusters_variables_reales.png)
+En la instantánea analizada, el modelo identifica tres segmentos: televisores 4K grandes, compactos HD/Full HD y televisores 4K medianos. El análisis principal excluye el consumo en standby para conservar 122 de los 175 modelos; el análisis con standby se conserva como comparación y contiene 59.
+
+- Los compactos utilizan una mediana del 59 % de su límite de consumo; los dos grupos 4K, del 86-87 %.
+- Una reducción hipotética del 10 % en el límite vigente situaría a 31 de los 122 modelos por encima del nuevo umbral.
+- Dentro de los televisores 4K, los LCD están más cerca del límite (92 %) que los OLED (86-88 %) y los QLED (77-83 %).
+
+![Clusters principales: análisis sin standby](reports/figuras/clusters_variables_reales_sin_standby.png)
 
 ## Limitaciones
 - Datos del mercado de EE. UU.
